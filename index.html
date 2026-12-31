@@ -1,44 +1,311 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KAYANOR AI MATRIX</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 25px;
-      background: #101827;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    .panel {
-      max-width: 650px;
-      margin: 40px auto;
-      padding: 25px;
-      background: #1e293b;
-      border-radius: 18px;
-    }
-    h1 { color: #d6b56d; }
-    .item {
-      padding: 15px;
-      margin: 12px 0;
-      background: #334155;
-      border-radius: 10px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAYANOR AI MATRIX V2</title>
+<style>
+:root{--gold:#d6b56d;--bg:#101827;--panel:#1e293b;--item:#334155;--muted:#aebbd0}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 10px}
+h1{color:var(--gold);font-size:30px;margin:8px}
+header p{color:var(--muted)}
+.container{max-width:1000px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.stat,.panel{background:var(--panel);padding:18px;border-radius:14px}
+.stat strong{display:block;color:var(--gold);font-size:25px;margin-bottom:7px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+button{background:var(--gold);color:#101827;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--item);color:white}
+button.danger{background:#923d45;color:white}
+button:hover{opacity:.88}
+.panel{margin:15px 0}
+h2{color:var(--gold);font-size:21px}
+label{display:block;margin:13px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #475569;border-radius:8px;background:#101827;color:white;font-size:15px}
+textarea{min-height:120px;resize:vertical}
+.result{background:var(--item);padding:14px;border-radius:10px;margin:10px 0;line-height:1.8}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+small{color:var(--muted)}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);padding:25px}
+.badge{color:#8ce0a4}
+</style>
 </head>
 <body>
-  <div class="panel">
-    <h1>KAYANOR AI MATRIX</h1>
-    <p>منصة إدارة المحتوى الذكي لقناة كيانور</p>
-    <div class="item">لوحة التحكم الرئيسية</div>
-    <div class="item">تخطيط الفيديوهات اليومية</div>
-    <div class="item">إدارة الأفكار والموضوعات</div>
-    <div class="item">إعداد العناوين والوصف والكلمات المفتاحية</div>
-    <div class="item">حالة الربط بقناة YouTube</div>
-    <p>الإصدار الأول - 2026</p>
-  </div>
+<div class="container">
+<header>
+<h1>✦ KAYANOR AI MATRIX ✦</h1>
+<p>منصة التشغيل الذكي وإدارة المحتوى لقناة كيانور</p>
+<small>الإصدار الثاني V2 | 2026</small>
+</header>
+
+<div class="stats">
+<div class="stat"><strong id="ideaCount">0</strong>الأفكار المحفوظة</div>
+<div class="stat"><strong id="shortCount">0</strong>فيديوهات قصيرة</div>
+<div class="stat"><strong id="longCount">0</strong>فيديوهات طويلة</div>
+<div class="stat"><strong id="doneCount">0</strong>فيديوهات مكتملة</div>
+</div>
+
+<nav>
+<button onclick="show('dashboard')">الرئيسية</button>
+<button onclick="show('ideas')">مولد الأفكار</button>
+<button onclick="show('script')">استوديو السيناريو</button>
+<button onclick="show('seo')">استوديو SEO</button>
+<button onclick="show('planner')">جدول الإنتاج</button>
+<button onclick="show('youtube')">ربط YouTube</button>
+</nav>
+
+<section id="dashboard" class="panel">
+<h2>لوحة التحكم الرئيسية</h2>
+<p>مرحباً بك في مركز إدارة محتوى كيانور.</p>
+<div class="result">
+<strong>خطة الإنتاج اليومية</strong>
+<p>5 فيديوهات Shorts + فيديوهان طويلان.</p>
+<span class="badge">نظام شبه آلي</span>
+</div>
+<h2>مسارات العمل</h2>
+<p>الفكرة ← السيناريو ← SEO ← المونتاج ← مراجعة المحتوى ← النشر.</p>
+<button onclick="show('ideas')">ابدأ إنتاج محتوى اليوم</button>
+</section>
+
+<section id="ideas" class="panel hidden">
+<h2>💡 مولد الأفكار اليومية</h2>
+<label>نوع المحتوى</label>
+<select id="ideaType">
+<option value="short">Shorts</option>
+<option value="long">فيديو طويل</option>
+<option value="both">النوعان</option>
+</select>
+<button onclick="generateIdeas()">توليد أفكار جديدة</button>
+<div id="ideasOutput"></div>
+</section>
+
+<section id="script" class="panel hidden">
+<h2>✍️ استوديو السيناريو</h2>
+<label>عنوان الموضوع</label>
+<input id="scriptTopic" placeholder="اكتب موضوع الفيديو">
+<label>نوع الفيديو</label>
+<select id="scriptType">
+<option value="short">Shorts - قصير</option>
+<option value="long">فيديو طويل</option>
+</select>
+<label>أسلوب الكتابة</label>
+<select id="scriptStyle">
+<option value="egyptian">اللهجة المصرية</option>
+<option value="formal">العربية الفصحى</option>
+</select>
+<button onclick="generateScript()">إنشاء مسودة السيناريو</button>
+<div id="scriptOutput"></div>
+</section>
+
+<section id="seo" class="panel hidden">
+<h2>🔍 استوديو تحسين محركات البحث SEO</h2>
+<label>موضوع الفيديو</label>
+<input id="seoTopic" placeholder="اكتب موضوع الفيديو">
+<button onclick="generateSEO()">إنشاء عناصر SEO</button>
+<div id="seoOutput"></div>
+</section>
+
+<section id="planner" class="panel hidden">
+<h2>📅 جدول الإنتاج والمحتوى</h2>
+<div id="planOutput"></div>
+</section>
+
+<section id="youtube" class="panel hidden">
+<h2>▶️ إدارة قناة YouTube</h2>
+<div class="result">
+<strong>قناة كيانور</strong>
+<p>المعرف: @malek-313-x7f</p>
+<p>حالة الاتصال البرمجي: <span class="badge">غير متصل بعد</span></p>
+<p>رابط القناة:</p>
+<a href="https://youtube.com/@malek-313-x7f" target="_blank" style="color:var(--gold)">فتح قناة كيانور</a>
+</div>
+<p>الربط الفعلي يحتاج إعداد Google OAuth ومنح صلاحيات القناة. لن يتم النشر دون موافقتك.</p>
+</section>
+
+<footer>KAYANOR AI MATRIX © 2026</footer>
+</div>
+
+<script>
+const topics=[
+"علامات الحسد وكيفية التحصين بالأذكار",
+"فضل آية الكرسي في التحصين",
+"أذكار الصباح والمساء وأثرها",
+"كيف تحافظ على أذكارك اليومية",
+"الرقية الشرعية من القرآن والسنة",
+"فضل سورة الفلق وسورة الناس",
+"كيف تواجه الوساوس بالذكر",
+"أهمية الإخلاص في العبادة",
+"قصص وعبر من التاريخ الإسلامي",
+"كيف تقوي صلتك بالقرآن الكريم",
+"أخطاء شائعة في فهم الرقية الشرعية",
+"فضل الاستغفار في حياة المسلم",
+"معاني أسماء الله الحسنى",
+"كيف تبني وردًا يوميًا من القرآن"
+];
+
+let plans=JSON.parse(localStorage.getItem("kayanorPlans")||"[]");
+
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+if(id==="planner")renderPlans();
+updateStats();
+}
+
+function savePlans(){
+localStorage.setItem("kayanorPlans",JSON.stringify(plans));
+updateStats();
+}
+
+function updateStats(){
+document.getElementById("ideaCount").textContent=plans.length;
+document.getElementById("shortCount").textContent=plans.filter(p=>p.type==="Shorts").length;
+document.getElementById("longCount").textContent=plans.filter(p=>p.type==="طويل").length;
+document.getElementById("doneCount").textContent=plans.filter(p=>p.status==="مكتمل").length;
+}
+
+function addPlan(title,type){
+plans.push({title,type,status:"فكرة"});
+savePlans();
+}
+
+function generateIdeas(){
+const type=document.getElementById("ideaType").value;
+let count=type==="short"?5:type==="long"?2:7;
+let pool=[...topics].sort(()=>Math.random()-.5);
+let output="";
+for(let i=0;i<count;i++){
+let kind=type==="both"?(i<5?"Shorts":"طويل"):type==="short"?"Shorts":"طويل";
+let title=pool[i];
+output+=`<div class="result">
+<strong>${kind}: ${title}</strong>
+<div class="actions">
+<button onclick="saveIdea('${title.replace(/'/g,"\\'")}','${kind}')">حفظ في جدول الإنتاج</button>
+<button class="secondary" onclick="useScript('${title.replace(/'/g,"\\'")}')">كتابة السيناريو</button>
+</div></div>`;
+}
+document.getElementById("ideasOutput").innerHTML=output;
+}
+
+function saveIdea(title,type){
+addPlan(title,type);
+alert("تم حفظ الفكرة بنجاح");
+}
+
+function useScript(title){
+document.getElementById("scriptTopic").value=title;
+show("script");
+}
+
+function generateScript(){
+let topic=document.getElementById("scriptTopic").value.trim();
+if(!topic)return alert("اكتب موضوع الفيديو أولاً");
+let type=document.getElementById("scriptType").value;
+let egypt=document.getElementById("scriptStyle").value==="egyptian";
+let intro=egypt?"السلام عليكم ورحمة الله وبركاته. النهارده هنتكلم عن":"بسم الله الرحمن الرحيم، سنتناول اليوم موضوع";
+let ending=egypt?"شارك الفيديو مع غيرك، واكتب لنا رأيك في التعليقات. ولا تنسَ متابعة القناة.":"نسأل الله أن ينفعنا بما علمنا. شاركوا الفيديو وتابعوا القناة للمزيد.";
+let script=`
+${intro} ${topic}.
+
+المقدمة:
+${topic} من الموضوعات التي تستحق أن نتوقف عندها ونتعرف على معناها الصحيح.
+
+المشهد الأول:
+توضيح الموضوع وشرح المفاهيم الأساسية بصورة مبسطة.
+
+المشهد الثاني:
+بيان ما ورد في القرآن الكريم والسنة النبوية من نصوص صحيحة ذات صلة، مع ذكر المصادر عند الاستشهاد.
+
+المشهد الثالث:
+خطوات عملية يمكن للمشاهد الاستفادة منها في حياته اليومية.
+
+الخاتمة:
+${ending}
+
+تنبيه تحريري: راجع الآيات والأحاديث والمصادر الشرعية قبل التسجيل والنشر.
+`;
+document.getElementById("scriptOutput").innerHTML=`
+<div class="result"><textarea id="scriptText">${script.trim()}</textarea>
+<div class="actions">
+<button onclick="copyText('scriptText')">نسخ السيناريو</button>
+<button onclick="saveScript()">حفظ السيناريو كفكرة</button>
+</div></div>`;
+}
+
+function saveScript(){
+let topic=document.getElementById("scriptTopic").value.trim();
+addPlan(topic,document.getElementById("scriptType").value==="short"?"Shorts":"طويل");
+alert("تم حفظ الموضوع في جدول الإنتاج");
+}
+
+function generateSEO(){
+let topic=document.getElementById("seoTopic").value.trim();
+if(!topic)return alert("اكتب موضوع الفيديو");
+let tags=["الرقية الشرعية","القرآن الكريم","التحصين","الأذكار","كيانور"];
+let title=`${topic} | دليل مبسط من القرآن والسنة`;
+let description=`في هذا الفيديو من قناة كيانور نتناول موضوع ${topic}، ونتعرف على أهم المعاني والإرشادات المستندة إلى القرآن الكريم والسنة النبوية الصحيحة. اشترك في القناة ليصلك كل جديد.`;
+let keywords=[topic,...tags].join("، ");
+document.getElementById("seoOutput").innerHTML=`
+<div class="result">
+<label>عنوان مقترح</label>
+<textarea id="seoTitle">${title}</textarea>
+<label>الوصف</label>
+<textarea id="seoDescription">${description}</textarea>
+<label>الكلمات المفتاحية</label>
+<textarea id="seoKeywords">${keywords}</textarea>
+<label>الهاشتاجات</label>
+<textarea id="seoTags">#كيانور #القرآن_الكريم #الرقية_الشرعية #التحصين</textarea>
+<button onclick="copyText('seoTitle')">نسخ العنوان</button>
+<button onclick="copyText('seoDescription')">نسخ الوصف</button>
+<button onclick="copyText('seoKeywords')">نسخ الكلمات المفتاحية</button>
+</div>`;
+}
+
+function copyText(id){
+let el=document.getElementById(id);
+el.select();
+document.execCommand("copy");
+alert("تم النسخ");
+}
+
+function renderPlans(){
+let out=document.getElementById("planOutput");
+if(!plans.length){
+out.innerHTML="<p>لا توجد أفكار محفوظة بعد. ابدأ من مولد الأفكار.</p>";
+return;
+}
+out.innerHTML=plans.map((p,i)=>`
+<div class="result">
+<strong>${p.title}</strong>
+<p>النوع: ${p.type} | الحالة: ${p.status}</p>
+<div class="actions">
+<button onclick="changeStatus(${i})">تحديث الحالة</button>
+<button class="danger" onclick="deletePlan(${i})">حذف</button>
+</div>
+</div>`).join("");
+}
+
+function changeStatus(i){
+let states=["فكرة","قيد الكتابة","قيد المونتاج","جاهز للنشر","مكتمل"];
+let current=states.indexOf(plans[i].status);
+plans[i].status=states[(current+1)%states.length];
+savePlans();
+renderPlans();
+}
+
+function deletePlan(i){
+if(confirm("هل تريد حذف هذه الفكرة؟")){
+plans.splice(i,1);
+savePlans();
+renderPlans();
+}
+}
+
+updateStats();
+</script>
 </body>
 </html>
